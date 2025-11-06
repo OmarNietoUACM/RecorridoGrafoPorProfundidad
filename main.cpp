@@ -7,12 +7,84 @@
 using namespace std;
 
 
-
-
 //Variables global
 int i = 0;
 int etiquetasNodos[NUM_NODOS];
 vector<string> aristas;
+
+
+
+//Regresa el siguiente vertice que aun no se ha visitado
+// Para cualquier i,  Si etiquetasNodos[i] == 0  regresa i
+// Regresa -1 si todos los vertices se ha visitado
+int SigVeticeNoVisitado()
+{
+    for(int i=0; i<NUM_NODOS; i++)
+    {
+        if( etiquetasNodos[i] == 0 )
+            return i;
+    }
+    return -1;
+}
+
+int ConvEtiquetaNum(char nodo)
+{
+    return nodo - 65;
+}
+
+//Recorrido de el grafo primero en profundidad
+// de forma recursiva y para un grafo conectado
+// Se emplea el algoritmo de forma recursiva
+void  DFS(vector<vector<char>> &grafo, int v)
+{
+    etiquetasNodos[v] = i++;
+
+    for(int k = 0; k < grafo[v].size(); k++)
+    {
+        int u = grafo[v][k] - 65; //Convierte la letra en su índice
+        if ( etiquetasNodos[u]== 0)
+        {
+            char letraV = v +65; //convierte el vertice entero en letra
+            char letraU = u +65; //convierte el vertice entero en letra
+            string cad = "";
+            cad = cad + letraV;
+            cad = cad + letraU;
+            aristas.push_back(cad);
+            DFS(grafo, u);
+        }
+
+    }
+
+
+}
+
+// Recorrido de un grafo no conectado
+//Recibe una referencia el grafo
+void RecorridoEnProfundidad(vector<vector<char>> &grafo)
+{
+    //Inicialización de las etiquetas de los nodos
+    for(int k=0; k<NUM_NODOS; k++)
+        etiquetasNodos[k] = 0;
+    aristas.clear();
+
+    i = 1;
+    //Mientras exista un vertice no visado repite
+    /*
+    int v = -1;
+    while( v = getVerticeNovisitado() >= 0)
+         DFS()
+    */
+    int v;
+    do{
+        v = SigVeticeNoVisitado();
+        if (v>=0)
+            DFS(grafo, v);
+
+    }while(v>=0);
+
+}
+
+
 
 int main()
 {
@@ -60,68 +132,23 @@ int main()
     grafo[8].push_back('A');
     grafo[8].push_back('F');
 
+    //Recorrido primero en profundidad
+    RecorridoEnProfundidad(grafo);
 
-    cout << "Hello world!" << endl;
+
+
+
+    cout << "Lista de nodos y orden de visita" << endl;
+    for(int c = 0; c < NUM_NODOS; c++)
+    {
+        cout << "" << ((char)(c + 65))  <<": " << etiquetasNodos[c] <<endl;
+    }
+
+    cout << "Lista de aristas en el orden de visita" << endl;
+    for(int e = 0; e < aristas.size(); e++)
+    {
+        cout <<  aristas[e] <<endl;
+    }
+
     return 0;
-}
-
-//Regresa el siguiente vertice que aun no se ha visitado
-// Para cualquier i,  Si etiquetasNodos[i] == 0  regresa i
-// Regresa -1 si todos los vertices se ha visitado
-int SigVeticeNoVisitado()
-{
-    for(int i=0; i<NUM_NODOS; i++)
-    {
-        if( etiquetasNodos[i] == 0 )
-            return i;
-    }
-    return -1;
-}
-
-int ConvEtiquetaNum(char nodo)
-{
-    return nodo - 65;
-}
-
-//Recorrido de el grafo primero en profundidad
-// de forma recursiva y para un grafo conectado
-// Se emplea el algoritmo de forma recursiva
-void  DFS(vector<vector<char>> &grafo, int v)
-{
-    etiquetasNodos[v] = i++;
-
-    for(int k = 0; k < grafo[v].size(); k++)
-    {
-        char u = grafo[v][k];
-        if ()
-
-    }
-
-
-}
-
-// Recorrido de un grafo no conectado
-//Recibe una referencia el grafo
-void RecorridoEnProfundidad(vector<vector<char>> &grafo)
-{
-    //Inicialización de las etiquetas de los nodos
-    for(int k=0; k<NUM_NODOS; k++)
-        etiquetasNodos[k] = 0;
-    aristas.clear();
-
-    i = 1;
-    //Mientras exista un vertice no visado repite
-    /*
-    int v = -1;
-    while( v = getVerticeNovisitado() >= 0)
-         DFS()
-    */
-    int v;
-    do{
-        v = SigVeticeNoVisitado();
-        if (v>=0)
-            DFS(grafo, v);
-
-    }while(v>=0);
-
 }
